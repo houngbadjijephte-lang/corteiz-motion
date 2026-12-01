@@ -7,7 +7,7 @@ const Voiceover: React.FC = () => {
   const frame = useCurrentFrame();
   const volume = interpolate(
     frame,
-    [0, 10],
+    [0, 8],
     [0, 1],
     { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' },
   );

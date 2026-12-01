@@ -5,6 +5,7 @@ import { Scene1Hook } from './scenes/Scene1Hook';
 import { Scene2Rule1 } from './scenes/Scene2Rule1';
 import { Scene3Rule2 } from './scenes/Scene3Rule2';
 import { Scene4Rule3 } from './scenes/Scene4Rule3';
+import { Scene5Final } from './scenes/Scene5Final';
 
 const Voiceover: React.FC = () => {
   const frame = useCurrentFrame();
@@ -52,35 +53,9 @@ export const CorteizVideo: React.FC = () => {
           <Scene4Rule3 />
         </Series.Sequence>
         <Series.Sequence durationInFrames={SCENES.s5.duration}>
-          <Placeholder label="SCENE 5 — FINAL" />
+          <Scene5Final />
         </Series.Sequence>
       </Series>
     </AbsoluteFill>
   );
 };
-
-const Placeholder: React.FC<{ label: string }> = ({ label }) => (
-  <div
-    style={{
-      width: 1080,
-      height: 1920,
-      backgroundColor: '#0B0B0C',
-      display: 'flex',
-      justifyContent: 'center',
-      alignItems: 'center',
-    }}
-  >
-    <div
-      style={{
-        fontFamily: '"Courier New", monospace',
-        fontSize: 32,
-        color: '#4D7C0F',
-        border: '2px dashed #4D7C0F',
-        padding: '20px 40px',
-        textAlign: 'center',
-      }}
-    >
-      {label}
-    </div>
-  </div>
-);

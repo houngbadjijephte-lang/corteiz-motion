@@ -1,0 +1,34 @@
+{
+  "name": "corteiz-motion",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "start": "remotion studio",
+    "build": "remotion render src/index.ts CRTZVideo out/video.mp4",
+    "preview": "remotion preview src/index.ts"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/houngbadjijephte-lang/corteiz-motion.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/houngbadjijephte-lang/corteiz-motion/issues"
+  },
+  "homepage": "https://github.com/houngbadjijephte-lang/corteiz-motion#readme",
+  "dependencies": {
+    "@remotion/bundler": "^4.0.548",
+    "@remotion/cli": "^4.0.548",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.548"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^7.0.2"
+  }
+}

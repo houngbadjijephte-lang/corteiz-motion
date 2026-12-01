@@ -4,6 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
+    "dev": "remotion studio",
     "start": "remotion studio",
     "build": "remotion render src/index.ts CRTZVideo out/video.mp4",
     "preview": "remotion preview src/index.ts"

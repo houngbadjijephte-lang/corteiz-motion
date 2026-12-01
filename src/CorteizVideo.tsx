@@ -3,6 +3,7 @@ import { AbsoluteFill, Audio, Series, Sequence, staticFile, useCurrentFrame, int
 import { SCENES, VIDEO } from './theme';
 import { Scene1Hook } from './scenes/Scene1Hook';
 import { Scene2Rule1 } from './scenes/Scene2Rule1';
+import { Scene3Rule2 } from './scenes/Scene3Rule2';
 
 const Voiceover: React.FC = () => {
   const frame = useCurrentFrame();
@@ -44,7 +45,7 @@ export const CorteizVideo: React.FC = () => {
           <Scene2Rule1 />
         </Series.Sequence>
         <Series.Sequence durationInFrames={SCENES.s3.duration}>
-          <Placeholder label="SCENE 3 — RÈGLE 2 : RADAR GPS" />
+          <Scene3Rule2 />
         </Series.Sequence>
         <Series.Sequence durationInFrames={SCENES.s4.duration}>
           <Placeholder label="SCENE 4 — RÈGLE 3 : BOLO EXCHANGE" />

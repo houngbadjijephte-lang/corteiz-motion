@@ -1,27 +1,44 @@
 import React from 'react';
-import { Series } from 'remotion';
-import { SCENES } from './theme';
+import { AbsoluteFill, Audio, Series, Sequence, staticFile, useCurrentFrame, interpolate } from 'remotion';
+import { SCENES, VIDEO } from './theme';
 import { Scene1Hook } from './scenes/Scene1Hook';
+
+const BeatTrack: React.FC = () => {
+  const frame = useCurrentFrame();
+  const volume = interpolate(
+    frame,
+    [0, 15, VIDEO.totalFrames - 30, VIDEO.totalFrames],
+    [0, 1, 1, 0],
+    { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' },
+  );
+  return <Audio src={staticFile('crtz-beat.mp3')} volume={volume} />;
+};
 
 export const CorteizVideo: React.FC = () => {
   return (
-    <Series>
-      <Series.Sequence durationInFrames={SCENES.s1.duration}>
-        <Scene1Hook />
-      </Series.Sequence>
-      <Series.Sequence durationInFrames={SCENES.s2.duration}>
-        <Placeholder label="SCENE 2 — RÈGLE 1 : CRTZ.XYZ" />
-      </Series.Sequence>
-      <Series.Sequence durationInFrames={SCENES.s3.duration}>
-        <Placeholder label="SCENE 3 — RÈGLE 2 : RADAR GPS" />
-      </Series.Sequence>
-      <Series.Sequence durationInFrames={SCENES.s4.duration}>
-        <Placeholder label="SCENE 4 — RÈGLE 3 : BOLO EXCHANGE" />
-      </Series.Sequence>
-      <Series.Sequence durationInFrames={SCENES.s5.duration}>
-        <Placeholder label="SCENE 5 — FINAL" />
-      </Series.Sequence>
-    </Series>
+    <AbsoluteFill>
+      <Sequence from={0} durationInFrames={VIDEO.totalFrames} layout="none">
+        <BeatTrack />
+      </Sequence>
+
+      <Series>
+        <Series.Sequence durationInFrames={SCENES.s1.duration}>
+          <Scene1Hook />
+        </Series.Sequence>
+        <Series.Sequence durationInFrames={SCENES.s2.duration}>
+          <Placeholder label="SCENE 2 — RÈGLE 1 : CRTZ.XYZ" />
+        </Series.Sequence>
+        <Series.Sequence durationInFrames={SCENES.s3.duration}>
+          <Placeholder label="SCENE 3 — RÈGLE 2 : RADAR GPS" />
+        </Series.Sequence>
+        <Series.Sequence durationInFrames={SCENES.s4.duration}>
+          <Placeholder label="SCENE 4 — RÈGLE 3 : BOLO EXCHANGE" />
+        </Series.Sequence>
+        <Series.Sequence durationInFrames={SCENES.s5.duration}>
+          <Placeholder label="SCENE 5 — FINAL" />
+        </Series.Sequence>
+      </Series>
+    </AbsoluteFill>
   );
 };
 

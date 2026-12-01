@@ -4,6 +4,7 @@ import { SCENES, VIDEO } from './theme';
 import { Scene1Hook } from './scenes/Scene1Hook';
 import { Scene2Rule1 } from './scenes/Scene2Rule1';
 import { Scene3Rule2 } from './scenes/Scene3Rule2';
+import { Scene4Rule3 } from './scenes/Scene4Rule3';
 
 const Voiceover: React.FC = () => {
   const frame = useCurrentFrame();
@@ -48,7 +49,7 @@ export const CorteizVideo: React.FC = () => {
           <Scene3Rule2 />
         </Series.Sequence>
         <Series.Sequence durationInFrames={SCENES.s4.duration}>
-          <Placeholder label="SCENE 4 — RÈGLE 3 : BOLO EXCHANGE" />
+          <Scene4Rule3 />
         </Series.Sequence>
         <Series.Sequence durationInFrames={SCENES.s5.duration}>
           <Placeholder label="SCENE 5 — FINAL" />

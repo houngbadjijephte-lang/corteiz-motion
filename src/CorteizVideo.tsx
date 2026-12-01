@@ -2,6 +2,7 @@ import React from 'react';
 import { AbsoluteFill, Audio, Series, Sequence, staticFile, useCurrentFrame, interpolate } from 'remotion';
 import { SCENES, VIDEO } from './theme';
 import { Scene1Hook } from './scenes/Scene1Hook';
+import { Scene2Rule1 } from './scenes/Scene2Rule1';
 
 const Voiceover: React.FC = () => {
   const frame = useCurrentFrame();
@@ -40,7 +41,7 @@ export const CorteizVideo: React.FC = () => {
           <Scene1Hook />
         </Series.Sequence>
         <Series.Sequence durationInFrames={SCENES.s2.duration}>
-          <Placeholder label="SCENE 2 — RÈGLE 1 : CRTZ.XYZ" />
+          <Scene2Rule1 />
         </Series.Sequence>
         <Series.Sequence durationInFrames={SCENES.s3.duration}>
           <Placeholder label="SCENE 3 — RÈGLE 2 : RADAR GPS" />

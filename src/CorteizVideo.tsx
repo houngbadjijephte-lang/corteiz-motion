@@ -3,12 +3,23 @@ import { AbsoluteFill, Audio, Series, Sequence, staticFile, useCurrentFrame, int
 import { SCENES, VIDEO } from './theme';
 import { Scene1Hook } from './scenes/Scene1Hook';
 
+const Voiceover: React.FC = () => {
+  const frame = useCurrentFrame();
+  const volume = interpolate(
+    frame,
+    [0, 10],
+    [0, 1],
+    { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' },
+  );
+  return <Audio src={staticFile('voiceover.mp3')} volume={volume} />;
+};
+
 const BeatTrack: React.FC = () => {
   const frame = useCurrentFrame();
   const volume = interpolate(
     frame,
     [0, 15, VIDEO.totalFrames - 30, VIDEO.totalFrames],
-    [0, 1, 1, 0],
+    [0, 0.18, 0.18, 0],
     { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' },
   );
   return <Audio src={staticFile('crtz-beat.mp3')} volume={volume} />;
@@ -17,6 +28,9 @@ const BeatTrack: React.FC = () => {
 export const CorteizVideo: React.FC = () => {
   return (
     <AbsoluteFill>
+      <Sequence from={0} durationInFrames={VIDEO.totalFrames} layout="none">
+        <Voiceover />
+      </Sequence>
       <Sequence from={0} durationInFrames={VIDEO.totalFrames} layout="none">
         <BeatTrack />
       </Sequence>
